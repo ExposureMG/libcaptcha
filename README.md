@@ -15,6 +15,7 @@
 It is as simple as
 
 ```
+./bootstrap
 ./configure
 make
 make install
@@ -24,27 +25,27 @@ make install
 
 Check out [examples](examples/)
 
-1. Get familiar with general concept.
+Get familiar with general concept. [example1.c](examples/example1.c)
 
 ![example1](examples/example1.png)
 
-2. How to make a random sized glyphs.
+How to make a random sized glyphs. [example2.c](examples/example2.c)
 
 ![example2](examples/example2.png)
 
-3. Apply random positions for glyphs.
+Apply random positions for glyphs. [example3.c](examples/example3.c)
 
 ![example3](examples/example3.png)
 
-4. Get familiar with patterns made from png images.
+Get familiar with patterns made from png images. [example4.c](examples/example4.c)
 
 ![example4](examples/example4.png)
 
-5. Patterns, patterns everywhere.
+Patterns, patterns everywhere. [example5.c](examples/example5.c)
 
 ![example5](examples/example5.png)
 
-6. Some crazy stuff.
+Some crazy stuff. [example6.c](examples/example6.c)
 
 ![example6](examples/example6.png)
 
