@@ -95,7 +95,21 @@ lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
   return bmp;
 }
 
-static lc_bmp * lc_create_bmp(const int width, const int height) {
+void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo) {
+
+  for (int y = 0; y < dst->h; y++) {
+    for (int x = 0; x < dst->w; x++) {
+      if (x < src->w && y < src->h && *(src->buffer + (y * src->w + x)) != 0) {
+        int ym = y + yo;
+        int xm = x + xo;
+
+        *(dst->buffer + (ym * dst->w + xm)) = *(src->buffer + (y * src->w + x));
+      }
+    }
+  }
+}
+
+lc_bmp * lc_create_bmp(const int width, const int height) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
 
   if (!bmp) {
@@ -112,6 +126,9 @@ static lc_bmp * lc_create_bmp(const int width, const int height) {
   }
 
   bmp->type = LC_TYPE_BMP;
+  bmp->w = width;
+  bmp->h = height;
+  bmp->ch = 1;
 
   return bmp;
 }

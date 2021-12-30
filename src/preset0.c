@@ -1,0 +1,66 @@
+/*
+ *  this program is free software; you can redistribute it and/or
+ *  modify it under the terms of the gnu general public license
+ *  as published by the free software foundation; either version 2
+ *  of the license, or (at your option) any later version.
+ *
+ *  this program is distributed in the hope that it will be useful,
+ *  but without any warranty; without even the implied warranty of
+ *  merchantability or fitness for a particular purpose.  see the
+ *  gnu general public license for more details.
+ *  author: g0tsu
+ *  email:  g0tsu at dnmx.0rg
+ */
+
+#include <libcaptcha.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <utf8.h>
+
+lc_bmp * lc_preset_text(const char *font_filename, const char *text,
+    const int font_size, const int font_randsizeto,
+    const int glyph_rand_x, const int glyph_rand_y) {
+
+  lc_fontBuffer *font = lc_create_font(font_filename);
+  lc_arrGlyph *arr;
+  lc_bmp *text_bmp;
+  lc_bmp *bmp;
+
+  if (!font)
+    return NULL;
+
+  arr = lc_str_to_arr(font, text, font_size, font_randsizeto);
+
+  lc_free(font);
+
+  if (!arr)
+    return NULL;
+
+  if (glyph_rand_x > 0)
+    lc_randomize_arr_x(arr, glyph_rand_x);
+
+  if (glyph_rand_y > 0)
+    lc_randomize_arr_y(arr, glyph_rand_y);
+
+  text_bmp = lc_create_image(arr);
+
+  lc_free(arr);
+
+  if (!text_bmp)
+    return NULL;
+
+  bmp = lc_create_bmp(text_bmp->w + _LC_DEFAULT_HPADDING * 2,
+                      text_bmp->h + _LC_DEFAULT_VPADDING * 2);
+
+  if (!bmp)
+    return NULL;
+
+  lc_merge_bmp(bmp, text_bmp, _LC_DEFAULT_HPADDING, _LC_DEFAULT_VPADDING);
+
+  lc_free(text_bmp);
+
+  return bmp;
+}
+

@@ -21,14 +21,16 @@
 
 #define LC_DEFAULT_LETTER_PADDING 3
 
-lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, char *str, const int line_height, const int delta) {
+lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
+    const int line_height, const int delta) {
+
   lc_arrGlyph * arr;
   lc_bmpGlyph *item;
   int i = 0, counter = 0,
       xline = LC_DEFAULT_LETTER_PADDING,
       hline = LC_DEFAULT_LETTER_PADDING;
   uint32_t c;
-  int str_len = u8_strlen(str);
+  int str_len = u8_strlen((char *)str);
   int lh;
   char bytes[str_len];
 
@@ -49,7 +51,7 @@ lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, char *str, const int line_heig
     lc_random_bytes(&bytes, str_len);
   }
 
-  while((c = u8_nextchar(str, &i))) {
+  while((c = u8_nextchar((char *)str, &i))) {
     if (delta != 0) {
       lh = bytes[counter] % delta;
       lh = lh < line_height ? line_height : lh;

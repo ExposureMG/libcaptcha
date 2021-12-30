@@ -18,7 +18,7 @@
 #include <stdlib.h>
 #include <stb_truetype.h>
 
-lc_fontBuffer * lc_create_font(char *filename) {
+lc_fontBuffer * lc_create_font(const char *filename) {
   FILE *font_fd = fopen(filename, "rb");
   size_t font_size = 0;
   lc_fontBuffer *font;

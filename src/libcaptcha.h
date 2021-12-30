@@ -24,6 +24,8 @@ typedef uint32_t u_int32_t;
 #endif
 
 #define MAX(a,b) (((a)>(b))?(a):(b))
+#define _LC_DEFAULT_VPADDING 15
+#define _LC_DEFAULT_HPADDING 25
 
 enum LC_TYPES {
   LC_TYPE_FONT = 0,
@@ -55,6 +57,10 @@ typedef struct lc_arrGlyph {
   int h;
 } lc_arrGlyph;
 
+/*
+ * In general it should be the only data structure user
+ * interacts with.
+ */
 typedef struct lc_bmp {
   uint8_t type;
   uint8_t *buffer;
@@ -63,18 +69,46 @@ typedef struct lc_bmp {
   int ch;
 } lc_bmp;
 
-lc_fontBuffer * lc_create_font(char *filename);
+/*
+ * A simplified part of API
+ */
+
+/*
+ * lc_free() the most important function, it
+ * frees any object libcaptcha returns.
+ */
+void lc_free(void *obj);
+
+/*
+ * lc_save_png() simply writes bitmap into filename
+ */
+int lc_save_png(const char *filename, lc_bmp *bmp);
+
+/*
+ * preset0 (level zero)
+ *
+ * lc_preset_text() creates mask for the specified font and text
+ */
+lc_bmp * lc_preset_text(const char *font_filename, const char *text,
+    const int font_size, const int font_randsizeto,
+    const int glyph_rand_x, const int glyph_rand_y);
+
+/*
+ *  even lower
+ */
+lc_fontBuffer * lc_create_font(const char *filename);
 lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font,
     const int glyph, const int line_height);
 
-void lc_free(void *obj);
 
-lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, char *str,
+lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
     const int line_height, const int delta);
 
 lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle);
 
 lc_bmp * lc_create_image(lc_arrGlyph *arr);
+void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
+lc_bmp * lc_create_bmp(const int width, const int height);
 int lc_random_bytes(void *bytes, size_t size);
 
 /* randomizers */
@@ -83,7 +117,6 @@ void lc_randomize_arr_y(lc_arrGlyph *arr, int delta);
 lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
 void lc_recalculate_arr(lc_arrGlyph *arr);
 
-int lc_save_png(const char *filename, lc_bmp *bmp);
 lc_bmp * lc_load_png(const char *filename);
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
 lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *dst);
