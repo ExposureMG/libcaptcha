@@ -21,14 +21,14 @@
 #include "stb_image_write.h"
 
 static int create_obj() {
-  lc_bmp *bmp = lc_preset_text("../ttf/dejavu.ttf", "helloWorld", 38, 50, 10, 10);
+  lc_bmp *bmp = lc_preset_text("../ttf/dejavu.ttf", "HELLOWORLD", 38, 60, 1, 20, 20);
 
   if (!bmp) {
     perror("lc_reset_text()");
     return 1;
   }
 
-/*  lc_save_png("/tmp/out.png", bmp);*/
+  lc_save_png("/tmp/out.png", bmp);
   lc_free(bmp);
 
   return 0;

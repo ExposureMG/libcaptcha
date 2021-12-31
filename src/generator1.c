@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <string.h>
 
 void lc_recalculate_arr(lc_arrGlyph *arr) {
   int xline = 0,
@@ -69,6 +70,22 @@ lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta) {
 
   lc_recalculate_arr(narr);
   return narr;
+}
+
+void lc_randomize_arr_rotation_180(lc_arrGlyph *arr) {
+  int arrsiz = arr->size;
+  char bytes[arrsiz];
+  lc_bmp *bmp;
+
+  lc_random_bytes(&bytes, arrsiz);
+
+  for (int i = 0; i < arrsiz; i++) {
+    if (bytes[i] > 100) {
+      bmp = lc_rotate_bmp_180(arr->items[i]->buffer, arr->items[i]->w, arr->items[i]->h);
+      memcpy(arr->items[i]->buffer, bmp->buffer, (bmp->w * bmp->h) * bmp->ch);
+      lc_free(bmp);
+    }
+  }
 }
 
 void lc_randomize_arr_x(lc_arrGlyph *arr, int delta) {

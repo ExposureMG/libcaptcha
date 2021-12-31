@@ -55,8 +55,45 @@ static int create_bmp_glyph() {
   return 0;
 }
 
+static int rotate_bmp_180() {
+  char *fontfile = "../ttf/cmunrm/cmunrm.ttf";
+  lc_fontBuffer *font = lc_create_font(fontfile);
+  lc_bmpGlyph *glyph;
+  lc_bmp *bmp;
+
+  if (!font) {
+    perror("lc_create_font()");
+    return 1;
+  }
+
+  glyph = lc_create_glyph(font, 'P', 320);
+
+  if (!glyph) {
+      puts("lc_create_glyph()");
+      return 1;
+  }
+
+  bmp = lc_rotate_bmp_180(glyph->buffer, glyph->w, glyph->h);
+/*  stbi_write_png("/tmp/glyph.png", glyph->w, glyph->h, 1, glyph->buffer, glyph->w);*/
+
+  if (!bmp) {
+    perror("lc_rotate_bmp_180()");
+    lc_free(glyph);
+    lc_free(font);
+    return 1;
+  }
+
+/*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
+
+  lc_free(bmp);
+  lc_free(glyph);
+  lc_free(font);
+  return 0;
+}
+
 int main() {
   assert(!create_bmp_glyph());
+  assert(!rotate_bmp_180());
   return 0;
 }
 

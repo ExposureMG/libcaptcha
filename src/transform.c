@@ -79,3 +79,18 @@ lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle) {
   double a = angle * PI / 180;
   return lc_rotate_bmp_1(glyph->buffer, glyph->w, glyph->h, a);
 }
+
+lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height) {
+  lc_bmp *dst = lc_create_bmp(width, height);
+
+  for (int y = 0, p = dst->h - 1; y < dst->h; y++, p--) {
+    for (int x = 0; x < dst->w; x++) {
+      if (*(buffer + (y * width + x)) != 0) {
+        *(dst->buffer + (p * dst->w + x)) = *(buffer + (y * width + x));
+      }
+    }
+  }
+
+  return dst;
+}
+

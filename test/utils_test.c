@@ -25,6 +25,21 @@ static int test_hex_to_rgb() {
   }
 
   lc_free(rgb);
+
+  rgb = lc_rgb_from_text("#ffbb0f");
+
+  if (rgb->r != 0xff || rgb->g != 0xbb || rgb->b != 0x0f) {
+    lc_free(rgb);
+    return 1;
+  }
+
+  lc_free(rgb);
+
+  rgb = lc_rgb_from_text("ffbb0f");
+
+  if (rgb)
+    return 1;
+
   return 0;
 }
 

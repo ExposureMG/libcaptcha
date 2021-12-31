@@ -18,6 +18,7 @@
 
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int font_size, const int font_randsizeto,
+    const unsigned char font_randrotate,
     const int glyph_rand_x, const int glyph_rand_y) {
 
   lc_fontBuffer *font = lc_create_font(font_filename);
@@ -40,6 +41,9 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
 
   if (glyph_rand_y > 0)
     lc_randomize_arr_y(arr, glyph_rand_y);
+
+  if (font_randrotate)
+    lc_randomize_arr_rotation_180(arr);
 
   text_bmp = lc_create_image(arr);
 

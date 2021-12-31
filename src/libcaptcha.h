@@ -98,6 +98,7 @@ int lc_save_png(const char *filename, lc_bmp *bmp);
 
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int font_size, const int font_randsizeto,
+    const unsigned char font_randrotate,
     const int glyph_rand_x, const int glyph_rand_y);
 
 /*
@@ -113,6 +114,7 @@ lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
     const int line_height, const int delta);
 
 lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle);
+lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height);
 
 lc_bmp * lc_create_image(lc_arrGlyph *arr);
 void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
@@ -124,6 +126,7 @@ void lc_randomize_arr_x(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_y(lc_arrGlyph *arr, int delta);
 lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
 void lc_recalculate_arr(lc_arrGlyph *arr);
+void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
 
 lc_bmp * lc_load_png(const char *filename);
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
