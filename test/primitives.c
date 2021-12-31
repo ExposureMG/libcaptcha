@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include <libcaptcha.h>
+#include <global.h>
 #include <errno.h>
 
 static int load_incorrect_file() {

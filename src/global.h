@@ -1,0 +1,32 @@
+/*
+ *  This program is free software; you can redistribute it and/or
+ *  modify it under the terms of the GNU General Public License
+ *  as published by the Free Software Foundation; either version 2
+ *  of the License, or (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  Author: g0tsu
+ *  Email:  g0tsu at dnmx.0rg
+ */
+
+#ifndef __LC_GLOBAL_H
+#define __LC_GLOBAL_H
+
+#include <libcaptcha.h>
+
+lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph,
+    const int line_height);
+
+
+void lc_recalculate_arr(lc_arrGlyph *arr);
+/*
+ * utils
+ */
+int lc_random_bytes(void *bytes, size_t size);
+lc_rgb *lc_rgb_from_text(const char *str);
+
+#endif
+

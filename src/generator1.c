@@ -13,6 +13,7 @@
  */
 
 #include <libcaptcha.h>
+#include <global.h>
 #include <stdio.h>
 #include <math.h>
 #include <stdint.h>
@@ -33,6 +34,7 @@ void lc_recalculate_arr(lc_arrGlyph *arr) {
   arr->h = yline;
 }
 
+__attribute__((deprecated))
 lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta) {
   char bytes[arr->size];
   int angle;

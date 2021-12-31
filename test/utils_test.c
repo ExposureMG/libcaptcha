@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include <libcaptcha.h>
+#include <global.h>
 
 static int test_hex_to_rgb() {
   lc_rgb *rgb = lc_rgb_from_text("#ffbb0f00");

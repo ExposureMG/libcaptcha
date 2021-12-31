@@ -91,9 +91,15 @@ void lc_free(void *obj);
 int lc_save_png(const char *filename, lc_bmp *bmp);
 
 /*
+ * lc_load_png() craates lc_bmp from file
+ */
+lc_bmp * lc_load_png(const char *filename);
+
+/*
  * preset0 (level zero)
  *
  * lc_preset_text() creates mask for the specified font and text
+ * with an addditional randomization options.
  */
 
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
@@ -102,42 +108,52 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int glyph_rand_x, const int glyph_rand_y);
 
 /*
- *  even lower
+ *  Primitives
  */
 
+/*
+ * lc_create_font() function creates font object
+ * from file.
+ */
 lc_fontBuffer * lc_create_font(const char *filename);
-lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font,
-    const int glyph, const int line_height);
 
-
+/*
+ * lc_str_to_arr() makes array of glyphs from string.
+ */
 lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
     const int line_height, const int delta);
 
-lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle);
-lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height);
-
-lc_bmp * lc_create_image(lc_arrGlyph *arr);
-void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
-lc_bmp * lc_create_bmp(const int width, const int height);
-int lc_random_bytes(void *bytes, size_t size);
-
-/* randomizers */
+/*
+ * Randomizers
+ */
 void lc_randomize_arr_x(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_y(lc_arrGlyph *arr, int delta);
-lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
-void lc_recalculate_arr(lc_arrGlyph *arr);
 void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
 
-lc_bmp * lc_load_png(const char *filename);
+/*
+ * Primitive single channel bmp functions
+ */
+lc_bmp * lc_create_image(lc_arrGlyph *arr);
+lc_bmp * lc_create_bmp(const int width, const int height);
+lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height);
+void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
+
+/*
+ * 24-bit bmp functions
+ */
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
 lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *dst);
 lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *bmp, int x, int y);
 
-/*
- * utils
- */
 
-lc_rgb *lc_rgb_from_text(const char *str);
+/*
+ * Deprecated stuff to remove
+ */
+__attribute__((deprecated))
+lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
+
+__attribute__((deprecated))
+lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle);
 
 #endif
 
