@@ -28,7 +28,7 @@ static int create_obj() {
     return 1;
   }
 
-  lc_save_png("/tmp/out.png", bmp);
+/*  lc_save_png("/tmp/out.png", bmp);*/
   lc_free(bmp);
 
   return 0;

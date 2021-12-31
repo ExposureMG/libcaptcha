@@ -57,6 +57,12 @@ typedef struct lc_arrGlyph {
   int h;
 } lc_arrGlyph;
 
+typedef struct lc_rgb {
+  uint8_t r;
+  uint8_t g;
+  uint8_t b;
+} lc_rgb;
+
 /*
  * In general it should be the only data structure user
  * interacts with.
@@ -89,6 +95,7 @@ int lc_save_png(const char *filename, lc_bmp *bmp);
  *
  * lc_preset_text() creates mask for the specified font and text
  */
+
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int font_size, const int font_randsizeto,
     const int glyph_rand_x, const int glyph_rand_y);
@@ -96,6 +103,7 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
 /*
  *  even lower
  */
+
 lc_fontBuffer * lc_create_font(const char *filename);
 lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font,
     const int glyph, const int line_height);
@@ -121,6 +129,12 @@ lc_bmp * lc_load_png(const char *filename);
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
 lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *dst);
 lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *bmp, int x, int y);
+
+/*
+ * utils
+ */
+
+lc_rgb *lc_rgb_from_text(const char *str);
 
 #endif
 

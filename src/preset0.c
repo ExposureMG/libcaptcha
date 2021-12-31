@@ -15,9 +15,6 @@
 #include <libcaptcha.h>
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
-#include <errno.h>
-#include <utf8.h>
 
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int font_size, const int font_randsizeto,
@@ -63,4 +60,6 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
 
   return bmp;
 }
+
+//lc_bmp * lc_preset_colorize(lc_bmp *src, 
 
