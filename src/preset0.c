@@ -15,6 +15,7 @@
 #include <libcaptcha.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <global.h>
 
 lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int font_size, const int font_randsizeto,
@@ -65,5 +66,13 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
   return bmp;
 }
 
-//lc_bmp * lc_preset_colorize(lc_bmp *src, 
+lc_bmp *lc_preset_noise(lc_bmp *src) {
+  lc_bmp *bmp = lc_generate_noise(src, src->w, src->h);
+  lc_bmp *pmp = lc_generate_noise(NULL, src->w, src->h);
+  lc_bmp *out = lc_pattern_merge(pmp, bmp, 0, 0);
+
+  lc_free(bmp);
+  lc_free(pmp);
+  return out;
+}
 

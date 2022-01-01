@@ -17,14 +17,34 @@
 
 #include <libcaptcha.h>
 
+/*
+ * font
+ */
+
 lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph,
     const int line_height);
 
+/*
+ * image
+ */
+
+
+/*
+ * generator1
+ */
 
 void lc_recalculate_arr(lc_arrGlyph *arr);
+
+/*
+ * pattern-gen
+ */
+
+lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h);
+
 /*
  * utils
  */
+
 int lc_random_bytes(void *bytes, size_t size);
 lc_rgb *lc_rgb_from_text(const char *str);
 

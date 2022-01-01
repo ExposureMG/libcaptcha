@@ -58,6 +58,30 @@ lc_bmp * lc_load_png(const char *filename) {
   return img;
 }
 
+lc_bmp * lc_create_3ch_bmp(int w, int h) {
+  lc_bmp *bmp = malloc(sizeof(*bmp));
+
+  if (!bmp) {
+    errno = ENOMEM;
+    return NULL;
+  }
+
+  bmp->buffer = calloc(1, 3 * (w * h));
+
+  if (!bmp->buffer) {
+    errno = ENOMEM;
+    free(bmp);
+    return NULL;
+  }
+
+  bmp->type = LC_TYPE_BMP;
+  bmp->w = w;
+  bmp->h = h;
+  bmp->ch = 3;
+
+  return bmp;
+}
+
 lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
 

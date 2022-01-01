@@ -83,16 +83,19 @@ typedef struct lc_bmp {
  * lc_free() the most important function, it
  * frees any object libcaptcha returns.
  */
+
 void lc_free(void *obj);
 
 /*
  * lc_save_png() simply writes bitmap into filename
  */
+
 int lc_save_png(const char *filename, lc_bmp *bmp);
 
 /*
  * lc_load_png() craates lc_bmp from file
  */
+
 lc_bmp * lc_load_png(const char *filename);
 
 /*
@@ -108,6 +111,12 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
     const int glyph_rand_x, const int glyph_rand_y);
 
 /*
+ * Colorization presets
+ */
+
+lc_bmp *lc_preset_noise(lc_bmp *src);
+
+/*
  *  Primitives
  */
 
@@ -115,17 +124,20 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
  * lc_create_font() function creates font object
  * from file.
  */
+
 lc_fontBuffer * lc_create_font(const char *filename);
 
 /*
  * lc_str_to_arr() makes array of glyphs from string.
  */
+
 lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
     const int line_height, const int delta);
 
 /*
  * Randomizers
  */
+
 void lc_randomize_arr_x(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_y(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
@@ -133,22 +145,26 @@ void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
 /*
  * Primitive single channel bmp functions
  */
+
 lc_bmp * lc_create_image(lc_arrGlyph *arr);
 lc_bmp * lc_create_bmp(const int width, const int height);
+lc_bmp * lc_create_3ch_bmp(int w, int h);
+
 lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height);
 void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
 
 /*
  * 24-bit bmp functions
  */
+
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
 lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *dst);
 lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *bmp, int x, int y);
 
-
 /*
  * Deprecated stuff to remove
  */
+
 __attribute__((deprecated))
 lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
 

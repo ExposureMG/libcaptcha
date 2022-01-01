@@ -19,9 +19,38 @@
 #include <stdlib.h>
 #include <errno.h>
 #include <string.h>
+#include <global.h>
 
-lc_bmp * lc_generate_noise(lc_bmp *src) {
-  lc_bmp *bmp;
+lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h) {
+  lc_bmp *bmp = lc_create_3ch_bmp(w, h);
+  int rsize = w * h + 1;
+  int rp = 3, mp;
+  char *bytes = malloc(rsize * sizeof(char));
+
+  lc_random_bytes(bytes, rsize);
+
+  for (int y = 0; y < h; y++) {
+    for (int x = 0; x < w; x++, rp++) {
+
+    if (rp >= rsize)
+      rp = 3;
+
+      if (pattern && *(pattern->buffer + y * w + x) != 0) {
+         mp = bytes[rp];
+         mp = (mp > 0x32 ? 0xFA : mp - 0xAA);
+
+        *(bmp->buffer + (3 * (y * w + x)))     = mp;
+        *(bmp->buffer + (3 * (y * w + x)) + 1) = bytes[rp - 2] + 0x8A;
+        *(bmp->buffer + (3 * (y * w + x)) + 2) = bytes[rp - 1] + 0x8A;
+      } else if (!pattern) {
+        *(bmp->buffer + (3 * (y * w + x)))     = bytes[rp - 1];
+        *(bmp->buffer + (3 * (y * w + x)) + 1) = bytes[rp - 2];
+        *(bmp->buffer + (3 * (y * w + x)) + 2) = bytes[rp];
+      }
+    }
+  }
+
+  free(bytes);
 
   return bmp;
 }
