@@ -51,9 +51,48 @@ static int create_shapes_pattern_square() {
   return 0;
 }
 
+static int generate_screenshot() {
+  lc_bmp * text = lc_preset_text("../ttf/dejavu.ttf", "HELLOWORLD", 38, 50, 0, 10, 10);
+  lc_bmp * bmp = lc_create_3ch_bmp(text->w * 3 + 3, text->h * 2 + 2); //6 images
+  int ow = text->w;
+  int oh = text->h;
+
+  lc_bmp * square = lc_preset_square(text, 1, 2);
+  lc_place_bmp_shape(bmp, square, 0, 0);
+  lc_free(square);
+
+  square = lc_preset_square(text, 2, 15);
+  lc_place_bmp_shape(bmp, square, text->w + 1, 0);
+  lc_free(square);
+
+  square = lc_preset_square(text, 2, 20);
+  lc_place_bmp_shape(bmp, square, text->w * 2 + 1, 0);
+  lc_free(square);
+
+  lc_bmp * noise = lc_preset_noise(text);
+  lc_place_bmp_shape(bmp, noise, 0, text->h + 1);
+  lc_free(noise);
+
+  lc_free(text);
+  text = lc_preset_text("../ttf/dejavu.ttf", "MAYBEMORESOMEDAY😃️", 38, 50, 0, 10, 10);
+  lc_bmp * fg = lc_generate_square_shapes(text->w, text->h, 2, 10);
+  lc_bmp * cc = lc_pattern_apply(fg, text);
+
+  lc_place_bmp_shape(bmp, cc, ow + 1, oh + 1);
+
+  lc_save_png("/tmp/out.png", bmp);
+
+  lc_free(fg);
+  lc_free(cc);
+  lc_free(bmp);
+  lc_free(text);
+  return 0;
+}
+
 int main() {
   assert(!create_shapes_pattern());
   assert(!create_shapes_pattern_square());
+  assert(!generate_screenshot());
   return 0;
 }
 

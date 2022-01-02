@@ -2,6 +2,8 @@
 
 > Highly customizable `captcha` making library.
 
+![some squares](examples/screenshot-squares.png)
+
 ### Features
 
   - TTF font support
@@ -22,6 +24,60 @@ make install
 ```
 
 ### How to use
+
+First of all we need some text, and this text should be placed using
+some random values. Don't warry, `preset` functions make all those
+random stuff by itself.
+
+Here is example how to use `lc_preset_text()` :
+
+```
+  lc_bmp * text = lc_preset_text( // returns single channel lc_bmp*
+    "path_to_font.ttf",           // path to font file
+    "HELLOWORLD",                 // our text
+    38,                           // minimum font size
+    50,                           // maximum font size (if zero, all glyphs will be 38)
+    1,                            // 1 - rotate characters, 0 - off
+    10,                           // horizontal random offset
+    10);                          // vertical random offset
+ ```
+
+
+There's some simply functions that make `noise` and `square` captchas.
+
+```
+  lc_bmp * bmp = lc_preset_square(
+    text,                         // is our font object with text
+    1,                            // spacing
+    2);                           // square size (2 is very small)
+
+```
+
+Lets save our image into a `png` file:
+
+```
+ lc_save_png("helloworld.png", bmp);
+
+```
+
+Don't forget to `free()` memory:
+
+```
+  lc_free(bmp);
+  lc_free(text);
+```
+
+Also you can make some noisy pattern instead of squares, its usage is simple:
+
+```
+  lc_bmp * noise = lc_preset_noise(text);
+
+```
+
+That's it.
+
+
+### Advanced Use
 
 Check out [examples](examples/)
 

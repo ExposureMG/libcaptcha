@@ -74,7 +74,7 @@ void lc_colorize_sepia(lc_bmp *bmp) {
   }
 }
 
-static void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
+void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
   for (int yo = y, yi = 0; yi < shape->h; yo++, yi++) {
     for (int xo = x, xi = 0; xi < shape->w; xo++, xi++) {
       if (yo < bmp->h && xo < bmp->w) {

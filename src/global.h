@@ -39,6 +39,8 @@ void lc_recalculate_arr(lc_arrGlyph *arr);
  * pattern-gen
  */
 
+void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y);
+
 lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step);
 
 lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h);
