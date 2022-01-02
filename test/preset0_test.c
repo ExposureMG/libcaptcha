@@ -16,6 +16,7 @@
 #include <assert.h>
 #include <libcaptcha.h>
 #include <errno.h>
+#include <global.h>
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
@@ -50,7 +51,7 @@ static int create_obj_noise() {
     return 1;
   }
 
-  lc_save_png("/tmp/out.png", noise);
+/*  lc_save_png("/tmp/out.png", noise);*/
 
   lc_free(bmp);
   lc_free(noise);

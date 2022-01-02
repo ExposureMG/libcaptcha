@@ -76,3 +76,19 @@ lc_bmp *lc_preset_noise(lc_bmp *src) {
   return out;
 }
 
+lc_bmp *lc_preset_square(lc_bmp *src, int space, int size) {
+  lc_bmp * fg = lc_generate_square_shapes(src->w, src->h, space, size);
+  lc_bmp * bg = lc_generate_square_shapes(src->w, src->h, space, size);
+
+  lc_colorize_sepia(bg);
+
+  lc_bmp * tfg = lc_pattern_apply(fg, src);
+  lc_bmp * out = lc_pattern_merge(bg, tfg, 0 , 0);
+
+  lc_free(tfg);
+  lc_free(bg);
+  lc_free(fg);
+
+  return out;
+}
+

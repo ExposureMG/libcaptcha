@@ -39,7 +39,13 @@ void lc_recalculate_arr(lc_arrGlyph *arr);
  * pattern-gen
  */
 
+lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step);
+
 lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h);
+lc_bmp *lc_generate_circle(int w, int h, int r);
+lc_bmp *lc_generate_square(int w, int h);
+
+void lc_colorize_sepia(lc_bmp *bmp);
 
 /*
  * utils

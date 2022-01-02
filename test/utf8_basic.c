@@ -17,6 +17,7 @@
 #include <libcaptcha.h>
 #include <errno.h>
 #include <utf8.h>
+#include <global.h>
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"

@@ -55,3 +55,75 @@ lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h) {
   return bmp;
 }
 
+#define CHECK(x) (x > 0xff ? 0xff: x - 0xaf )
+
+void lc_colorize_sepia(lc_bmp *bmp) {
+  for (int y = 0; y < bmp->h; y++) {
+    for (int x = 0; x < bmp->w; x++) {
+      uint8_t r = *(bmp->buffer + (3 * (y * bmp->w + x)));
+      uint8_t g = *(bmp->buffer + (3 * (y * bmp->w + x)) + 1);
+      uint8_t b = *(bmp->buffer + (3 * (y * bmp->w + x)) + 2);
+
+      if (r == 0)
+        continue;
+
+      *(bmp->buffer + (3 * (y * bmp->w + x))) = (uint8_t) CHECK((b * 0.131f + g * 0.534f + r * 0.272f));
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = (uint8_t) CHECK((b * 0.168f + g * 0.686f + r * 0.349f));
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = (uint8_t) CHECK((b * 0.189f + g * 0.769f + r * 0.393f));
+    }
+  }
+}
+
+static void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
+  for (int yo = y, yi = 0; yi < shape->h; yo++, yi++) {
+    for (int xo = x, xi = 0; xi < shape->w; xo++, xi++) {
+      if (yo < bmp->h && xo < bmp->w) {
+        *(bmp->buffer + (3 * (yo * bmp->w + xo))) = *(shape->buffer + (3 *(yi * shape->w + xi)));
+        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 1) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 1);
+        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 2) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 2);
+      }
+    }
+  }
+}
+
+lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step) {
+  int y, x;
+  lc_bmp *bmp = lc_create_3ch_bmp(w, h);
+
+  for (y = 0; y < h; y += step) {
+    for (x = 0; x < w; x += step) {
+      lc_bmp *shape = lc_generate_square(step - space, step - space);
+      lc_place_bmp_shape(bmp, shape, x, y);
+      lc_free(shape);
+    }
+  }
+
+  return bmp;
+}
+
+lc_bmp *lc_generate_square(int w, int h) {
+  lc_bmp *bmp = lc_create_3ch_bmp(w, h);
+  uint8_t bytes[3];
+
+  lc_random_bytes(&bytes, 3);
+
+  for (int i = 0; i < 3; i++)
+    bytes[i] = (bytes[i] > 0x6a ? bytes[i]: bytes[i] + 0x77);
+
+  for (int y = 0; y < h; y++) {
+    for (int x = 0; x < w; x++) {
+      *(bmp->buffer + (3 * (y * bmp->w + x))) = bytes[0];
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = bytes[1];
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = bytes[2];
+    }
+  }
+
+  return bmp;
+}
+
+lc_bmp *lc_generate_circle(int w, int h, int r) {
+  lc_bmp *bmp = lc_create_3ch_bmp(w, h);
+
+  return bmp;
+}
+

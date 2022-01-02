@@ -72,6 +72,8 @@ typedef struct lc_bmp {
   uint8_t *buffer;
   int w;
   int h;
+  int x;
+  int y;
   int ch;
 } lc_bmp;
 
@@ -115,6 +117,7 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
  */
 
 lc_bmp *lc_preset_noise(lc_bmp *src);
+lc_bmp *lc_preset_square(lc_bmp *src, int space, int size);
 
 /*
  *  Primitives
