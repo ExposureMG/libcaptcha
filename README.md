@@ -4,7 +4,24 @@
 
 ![some squares](examples/screenshot-squares.png)
 
-### Features
+## Table of contents
+
+  * [Introduction](#introduction)
+  * [Features](#features)
+  * [How to install](#how-to-install)
+  * [Principles](#principles)
+  * [How to use](#how-to-use)
+  * [Advanced use (examples)](#advanced-use)
+  * [License](#license)
+
+## Introduction
+
+The main idea was to make a general purpose graphic library with no dependencies
+in `C` to draw some primitives with text in a web application. And then I've noticed
+that I don't have a good `captcha` to prevent robots to post their shit, so, now
+here it is.
+
+## Features
 
   - TTF font support
   - UTF-8 support, you can use any glyph
@@ -12,7 +29,7 @@
   - Zero dependencies
   - Entirely written in `C`
 
-### How to install
+## How to install
 
 It is as simple as
 
@@ -23,7 +40,27 @@ make
 make install
 ```
 
-### How to use
+## Principles
+
+I thought to name this section "limitations", because `libcaptcha` doesn't
+provide functionality to align fonts, work with alpha channels and so on. But
+`captcha` does not need those "features". Rather vice versa - it requires to be ugly
+and random.
+
+The general idea is to provide a simplified `API` (I call it level zero or preset0)
+and more advanced primitives.
+
+The simplified functionality consists of 3 simple steps:
+
+  * Create a font object (with text and other options)
+  * Render something (using pattern generators)
+  * Save file
+
+The advanced functions are quite low level stuff, that requires some understaindig
+of every step. I've provided some [examples](examples) which indended to help you with
+understanding those "low level" functions. By you I mean me in the future :)
+
+## How to use
 
 First of all we need some text, and this text should be placed using
 some random values. Don't warry, `preset` functions make all those
@@ -77,7 +114,7 @@ Also you can make some noisy pattern instead of squares, its usage is simple:
 That's it.
 
 
-### Advanced Use
+## Advanced Use
 
 Check out [examples](examples/)
 
@@ -110,6 +147,21 @@ you.
 
 I've noticed that it is very easy to get lost sometimes, just use `valgrind`.
 
-### License
+## License
 
 GPLv2
+
+```
+  This program is free software; you can redistribute it and/or
+  modify it under the terms of the GNU General Public License
+  as published by the Free Software Foundation; either version 2
+  of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+  Author: g0tsu
+  Email:  g0tsu at dnmx.0rg
+```
+
