@@ -23,23 +23,20 @@
 typedef uint32_t u_int32_t;
 #endif
 
-#define MAX(a,b) (((a)>(b))?(a):(b))
-#define _LC_DEFAULT_VPADDING 15
-#define _LC_DEFAULT_HPADDING 25
-
-enum LC_TYPES {
-  LC_TYPE_FONT = 0,
-  LC_TYPE_GLYPH,
-  LC_TYPE_ARR,
-  LC_TYPE_BMP
-};
-
+/*
+ * The buffer which holds TTF.
+ */
 typedef struct lc_fontBuffer {
   uint8_t type;
   uint8_t *buffer;
   void *info;
 } lc_fontBuffer;
 
+/*
+ * Holds a corresponding chracter glyph,
+ * single channel bmp with zeros (empty bits)
+ * and 0xff bits which is graphical represent of the glyph
+ */
 typedef struct lc_bmpGlyph {
   uint8_t type;
   uint8_t *buffer;
@@ -49,6 +46,9 @@ typedef struct lc_bmpGlyph {
   int h;
 } lc_bmpGlyph;
 
+/*
+ * Just an array for glyphs with additional params
+ */
 typedef struct lc_arrGlyph {
   uint8_t type;
   lc_bmpGlyph **items; // never do it at home
@@ -57,15 +57,8 @@ typedef struct lc_arrGlyph {
   int h;
 } lc_arrGlyph;
 
-typedef struct lc_rgb {
-  uint8_t r;
-  uint8_t g;
-  uint8_t b;
-} lc_rgb;
-
 /*
- * In general it should be the only data structure user
- * interacts with.
+ * The great BMP
  */
 typedef struct lc_bmp {
   uint8_t type;
@@ -89,13 +82,13 @@ typedef struct lc_bmp {
 void lc_free(void *obj);
 
 /*
- * lc_save_png() simply writes bitmap into filename
+ * lc_save_png() simply writes any bitmap into filename.
  */
 
 int lc_save_png(const char *filename, lc_bmp *bmp);
 
 /*
- * lc_load_png() craates lc_bmp from file
+ * lc_load_png() craates lc_bmp from file.
  */
 
 lc_bmp * lc_load_png(const char *filename);

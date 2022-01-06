@@ -15,7 +15,28 @@
 #ifndef __LC_GLOBAL_H
 #define __LC_GLOBAL_H
 
+#include <stddef.h>
 #include <libcaptcha.h>
+
+#define MAX(a,b) (((a)>(b))?(a):(b))
+
+#define _LC_DEFAULT_VPADDING 15
+#define _LC_DEFAULT_HPADDING 25
+
+#define PI 3.14151592654
+
+typedef struct lc_rgb {
+  uint8_t r;
+  uint8_t g;
+  uint8_t b;
+} lc_rgb;
+
+enum LC_TYPES {
+  LC_TYPE_FONT = 0,
+  LC_TYPE_GLYPH,
+  LC_TYPE_ARR,
+  LC_TYPE_BMP
+};
 
 /*
  * font

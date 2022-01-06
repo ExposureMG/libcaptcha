@@ -33,6 +33,9 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
+#include <errno.h>
+#include <global.h>
+
 typedef struct lc_objtf {
   uint8_t type;
   void *field1;
@@ -48,6 +51,51 @@ static void lc_free_arr(lc_arrGlyph *arr) {
   free(arr);
 }
 
+/*
+ * Saves BMP into file
+ */
+int lc_save_png(const char *filename, lc_bmp *bmp) {
+  return stbi_write_png(filename, bmp->w, bmp->h,
+     bmp->ch, bmp->buffer, bmp->w * bmp->ch);
+}
+
+/*
+ * Loads BMP from file
+ */
+lc_bmp * lc_load_png(const char *filename) {
+  lc_bmp *img = malloc(sizeof(*img));
+  uint8_t *tmp;
+
+  if (!img) {
+    errno = ENOMEM;
+    return NULL;
+  }
+
+  img->type = LC_TYPE_BMP;
+  /*
+   * TODO:
+   * An sdditional file checks to make a possible error message
+   * more accurate.
+   */
+/*  img->buffer = stbi_load(filename, &img->w, &img->h, &img->ch, 3);*/
+    tmp = stbi_load(filename, &img->w, &img->h, &img->ch, 3);
+    img->buffer = malloc(img->ch * (img->w * img->h));
+    bcopy(tmp, img->buffer, img->ch * (img->w * img->h));
+
+    stbi_image_free(tmp);
+
+  if (!img->buffer) {
+    errno = ENOENT;
+    free(img);
+    return NULL;
+  }
+
+  return img;
+}
+
+/*
+ * Super free()
+ */
 void lc_free(void *obj) {
   lc_objtf *o = obj;
   if (o != NULL) {
@@ -68,3 +116,4 @@ void lc_free(void *obj) {
     free(o);
   }
 }
+

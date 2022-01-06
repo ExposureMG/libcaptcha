@@ -18,8 +18,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <errno.h>
-
-#define PI 3.14151592654
+#include <global.h>
 
 static uint32_t lc_rotated_height(int width, int height, double angle){
     return round(fabs(cos(angle)) * width+fabs(sin(angle)) * height);
@@ -80,6 +79,9 @@ lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle) {
   return lc_rotate_bmp_1(glyph->buffer, glyph->w, glyph->h, a);
 }
 
+/*
+ * Single channel bmp rotation
+ */
 lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height) {
   lc_bmp *dst = lc_create_bmp(width, height);
 

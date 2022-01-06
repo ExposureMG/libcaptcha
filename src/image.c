@@ -12,52 +12,20 @@
  *  Email:  g0tsu at dnmx.0rg
  */
 
-#include <libcaptcha.h>
 #include <stdio.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <string.h>
+#include <global.h>
+#include <libcaptcha.h>
+
 #include <stb_image.h>
-#include <stb_image_write.h>
 
-int lc_save_png(const char *filename, lc_bmp *bmp) {
-  return stbi_write_png(filename, bmp->w, bmp->h,
-     bmp->ch, bmp->buffer, bmp->w * bmp->ch);
-}
-
-lc_bmp * lc_load_png(const char *filename) {
-  lc_bmp *img = malloc(sizeof(*img));
-  uint8_t *tmp;
-
-  if (!img) {
-    errno = ENOMEM;
-    return NULL;
-  }
-
-  img->type = LC_TYPE_BMP;
-  /*
-   * TODO:
-   * An sdditional file checks to make a possible error message
-   * more detailed and accurate.
-   */
-/*  img->buffer = stbi_load(filename, &img->w, &img->h, &img->ch, 3);*/
-    tmp = stbi_load(filename, &img->w, &img->h, &img->ch, 3);
-    img->buffer = malloc(img->ch * (img->w * img->h));
-    bcopy(tmp, img->buffer, img->ch * (img->w * img->h));
-
-    stbi_image_free(tmp);
-
-  if (!img->buffer) {
-    errno = ENOENT;
-    free(img);
-    return NULL;
-  }
-
-  return img;
-}
-
+/*
+ * Make an empty, three channel bitmap
+ */
 lc_bmp * lc_create_3ch_bmp(int w, int h) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
 
@@ -82,6 +50,9 @@ lc_bmp * lc_create_3ch_bmp(int w, int h) {
   return bmp;
 }
 
+/*
+ * Three channel bmp crop
+ */
 lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
 
@@ -108,6 +79,9 @@ lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
 
   for (int sy = 0, y = yo; y < (yo + h); y++, sy++) {
     for (int xy = 0, xs = 0, x = xo; x < (xo + w); x++, xy++) {
+      /*
+       * TODO: Get rid of stbi_ dependencies
+       */
       const uint32_t it = (3 * (y * src->w + x));
       const stbi_uc *pixel = src->buffer + it;
       *(bmp->buffer + (3 * (sy * w + xy)))     = pixel[0];
@@ -119,6 +93,9 @@ lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
   return bmp;
 }
 
+/*
+ * Single channel merger
+ */
 void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo) {
 
   for (int y = 0; y < dst->h; y++) {
@@ -133,6 +110,9 @@ void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo) {
   }
 }
 
+/*
+ * Single channel create
+ */
 lc_bmp * lc_create_bmp(const int width, const int height) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
 
