@@ -4,9 +4,10 @@ set -e
 set -x
 
 echo "
-#define STB_TRUETYPE_IMPLEMENTATION 
+#define STB_TRUETYPE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #define STB_IMAGE_IMPLEMENTATION
+#include <emmintrin.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdint.h>
