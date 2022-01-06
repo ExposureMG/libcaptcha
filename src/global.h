@@ -42,10 +42,11 @@ void lc_recalculate_arr(lc_arrGlyph *arr);
 void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y);
 
 lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step);
+lc_bmp * lc_generate_circle_shapes(int w, int h, int space, int radius);
 
 lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h);
-lc_bmp *lc_generate_circle(int w, int h, int r);
 lc_bmp *lc_generate_square(int w, int h);
+lc_bmp *lc_generate_circle(int r);
 
 void lc_colorize_sepia(lc_bmp *bmp);
 

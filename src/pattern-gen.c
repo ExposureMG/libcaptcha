@@ -21,6 +21,32 @@
 #include <string.h>
 #include <global.h>
 
+/*
+ * It simple takes the shape you give
+ * And then inserts it into pattern
+ * You ask me is position random ?
+ * The answer lies in x,y ints
+ */
+
+void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
+  for (int yo = y, yi = 0; yi < shape->h; yo++, yi++) {
+    for (int xo = x, xi = 0; xi < shape->w; xo++, xi++) {
+      if (yo < bmp->h && xo < bmp->w) {
+        *(bmp->buffer + (3 * (yo * bmp->w + xo))) = *(shape->buffer + (3 *(yi * shape->w + xi)));
+        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 1) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 1);
+        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 2) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 2);
+      }
+    }
+  }
+}
+
+/*
+ * The universes noise we used to
+ * By watching it on broken tV
+ * Reminds those childish days and toys
+ * The gods of generated noice
+ */
+
 lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h) {
   lc_bmp *bmp = lc_create_3ch_bmp(w, h);
   int rsize = w * h + 1;
@@ -32,12 +58,12 @@ lc_bmp * lc_generate_noise(lc_bmp *pattern, int w, int h) {
   for (int y = 0; y < h; y++) {
     for (int x = 0; x < w; x++, rp++) {
 
-    if (rp >= rsize)
-      rp = 3;
+      if (rp >= rsize)
+        rp = 3;
 
       if (pattern && *(pattern->buffer + y * w + x) != 0) {
-         mp = bytes[rp];
-         mp = (mp > 0x32 ? 0xFA : mp - 0xAA);
+        mp = bytes[rp];
+        mp = (mp > 0x32 ? 0xFA : mp - 0xAA);
 
         *(bmp->buffer + (3 * (y * w + x)))     = mp;
         *(bmp->buffer + (3 * (y * w + x)) + 1) = bytes[rp - 2] + 0x8A;
@@ -74,17 +100,12 @@ void lc_colorize_sepia(lc_bmp *bmp) {
   }
 }
 
-void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
-  for (int yo = y, yi = 0; yi < shape->h; yo++, yi++) {
-    for (int xo = x, xi = 0; xi < shape->w; xo++, xi++) {
-      if (yo < bmp->h && xo < bmp->w) {
-        *(bmp->buffer + (3 * (yo * bmp->w + xo))) = *(shape->buffer + (3 *(yi * shape->w + xi)));
-        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 1) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 1);
-        *(bmp->buffer + (3 * (yo * bmp->w + xo)) + 2) = *(shape->buffer + (3 *(yi * shape->w + xi)) + 2);
-      }
-    }
-  }
-}
+/*
+ * Creates WxH bitmap with square shapes
+ * The step and space is not the same
+ * Step is the gap between those squares
+ * The space just makes them smaller
+ */
 
 lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step) {
   int y, x;
@@ -100,6 +121,10 @@ lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step) {
 
   return bmp;
 }
+
+/*
+ * Generates a square shape with random color
+ */
 
 lc_bmp *lc_generate_square(int w, int h) {
   lc_bmp *bmp = lc_create_3ch_bmp(w, h);
@@ -121,8 +146,55 @@ lc_bmp *lc_generate_square(int w, int h) {
   return bmp;
 }
 
-lc_bmp *lc_generate_circle(int w, int h, int r) {
+/*
+ * Creates WxH bitmap with circle shapes
+ * The radius is a size of it
+ * Its gap defined by int space
+ * And size of circle devided twice
+ */
+
+lc_bmp * lc_generate_circle_shapes(int w, int h, int space, int radius) {
+  int y, x;
   lc_bmp *bmp = lc_create_3ch_bmp(w, h);
+
+  for (y = 0; y < h; y += radius) {
+    for (x = 0; x < w; x += radius) {
+      lc_bmp *shape = lc_generate_circle(radius - space);
+      lc_place_bmp_shape(bmp, shape, x, y);
+      lc_free(shape);
+    }
+  }
+
+
+  return bmp;
+}
+
+/*
+ * Generates a circle shape with random color
+ * Its center is calculated by simple devision of radius by 2
+ */
+
+lc_bmp *lc_generate_circle(int r) {
+  int center = r / 2;
+  lc_bmp *bmp = lc_create_3ch_bmp(r, r);
+  uint8_t bytes[3];
+
+  memset(bmp->buffer, 0, (r * r) * 3);
+
+  lc_random_bytes(&bytes, 3);
+
+  for (int i = 0; i < 3; i++)
+    bytes[i] = (bytes[i] > 0x6a ? bytes[i]: bytes[i] + 0x77);
+
+  for (int y = 0; y < r; y++) {
+    for (int x = 0; x < r; x++) {
+      if (sqrt(pow(y - center, 2) + pow(x - center, 2)) < center - 2) {
+        *(bmp->buffer + (3 * (y * bmp->w + x))) = bytes[0];
+        *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = bytes[1];
+        *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = bytes[2];
+      }
+    }
+  }
 
   return bmp;
 }

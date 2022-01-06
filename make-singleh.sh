@@ -27,7 +27,7 @@ echo "
 #include <unistd.h>
 " > all.h
 
-cat src/stb_*.h | grep -v "#include" >> all.h
+cat src/stb_*.h >> all.h
 cat src/utf8.h | grep -v "#include" >> all.h
 cat src/libcaptcha.h | grep -v "#include" >> all.h
 cat src/global.h | grep -v "#include" >> all.h

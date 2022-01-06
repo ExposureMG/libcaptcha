@@ -88,6 +88,18 @@ There's some simply functions that make `noise` and `square` captchas.
     1,                            // spacing
     2);                           // square size (2 is very small)
 
+
+```
+
+For circles:
+
+```
+  lc_bmp * bmp = lc_preset_circle(
+    text,                         // is our font object with text
+    0,                            // spacing
+    14);                          // circle radius (it is not a real radius, but close to it)
+
+
 ```
 
 Lets save our image into a `png` file:

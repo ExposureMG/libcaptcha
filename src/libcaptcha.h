@@ -118,6 +118,7 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
 
 lc_bmp *lc_preset_noise(lc_bmp *src);
 lc_bmp *lc_preset_square(lc_bmp *src, int space, int size);
+lc_bmp *lc_preset_circle(lc_bmp *src, int space, int radius);
 
 /*
  *  Primitives

@@ -1,4 +1,4 @@
-AC_INIT([libcaptcha], [0.0.2], [bug-automake@gnu.org])
+AC_INIT([libcaptcha], [0.0.3], [bug-automake@gnu.org])
 AM_INIT_AUTOMAKE([-Wall -Werror foreign subdir-objects])
 AC_PROG_CC
 AM_PROG_AR
