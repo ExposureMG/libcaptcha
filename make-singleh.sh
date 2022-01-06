@@ -24,7 +24,8 @@ echo "
 #include <sys/syscall.h>
 #include <fcntl.h>
 #include <ctype.h>
-#include <unistd.h>" > all.h
+#include <unistd.h>
+" > all.h
 
 cat src/stb_*.h | grep -v "#include" >> all.h
 cat src/utf8.h | grep -v "#include" >> all.h
@@ -42,7 +43,7 @@ cat src/pattern-gen.c | grep -v "#include" >> all.c
 cat src/preset0.c | grep -v "#include" >> all.c
 cat src/string.c | grep -v "#include" >> all.c
 
-cat headers.h all.h all.c > libcaptcha.h
+cat all.h all.c > libcaptcha.h
 
 rm all.h
 rm all.c
