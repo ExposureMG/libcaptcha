@@ -28,8 +28,18 @@ here it is.
   - An easy API (I suppose)
   - Zero dependencies
   - Entirely written in `C`
+  - Can be used as a `single-header` library (thanks to @acetone)
 
 ## How to install
+
+To create a `single-header` library just use:
+
+```
+./make-singleh.sh
+```
+
+If command succeed, you'll have the `libcaptcha.h` file that you can use as
+a single header library.
 
 It is as simple as
 

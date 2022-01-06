@@ -96,7 +96,7 @@ static int generate_screenshot() {
 
 /*  lc_place_bmp_shape(bmp, cc, ow + 1, oh + 1);*/
 
-  lc_save_png("/tmp/out.png", bmp);
+/*  lc_save_png("/tmp/out.png", bmp);*/
 
 /*  lc_free(fg);*/
 /*  lc_free(cc);*/
