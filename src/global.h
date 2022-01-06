@@ -41,7 +41,6 @@ enum LC_TYPES {
 /*
  * font
  */
-
 lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph,
     const int line_height);
 
@@ -53,13 +52,11 @@ lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph,
 /*
  * generator1
  */
-
 void lc_recalculate_arr(lc_arrGlyph *arr);
 
 /*
  * pattern-gen
  */
-
 void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y);
 
 lc_bmp * lc_generate_square_shapes(int w, int h, int space, int step);
@@ -74,7 +71,6 @@ void lc_colorize_sepia(lc_bmp *bmp);
 /*
  * utils
  */
-
 int lc_random_bytes(void *bytes, size_t size);
 lc_rgb *lc_rgb_from_text(const char *str);
 

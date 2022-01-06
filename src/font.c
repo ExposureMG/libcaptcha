@@ -19,6 +19,27 @@
 #include <stb_truetype.h>
 #include <global.h>
 
+static void lc_place_glyph(lc_bmp *bmp, lc_bmpGlyph *glyph) {
+  int xoff = glyph->x;
+  int yoff = glyph->y;
+
+  for (int y = 0; y < glyph->h; y++) {
+    if (y >= bmp->h)
+      break;
+    for (int x = 0; x < glyph->w; x++) {
+      if (x >= bmp->w)
+        break;
+      int c = *(glyph->buffer + (x + y * glyph->w));
+      if (c != 0) {
+        *(bmp->buffer + ((xoff + x) + (yoff + y) * bmp->w)) = c;
+      }
+    }
+  }
+}
+
+/*
+ * Creates a font object from TTF file
+ */
 lc_fontBuffer * lc_create_font(const char *filename) {
   FILE *font_fd = fopen(filename, "rb");
   size_t font_size = 0;
@@ -87,5 +108,36 @@ lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph, const int li
   bg->h = h;
 
   return bg;
+}
+
+/*
+ * Convert array of glyphs
+ * into a single channel bitmap
+ */
+lc_bmp * lc_arr_to_bmp(lc_arrGlyph *arr) {
+  lc_bmpGlyph *item;
+  lc_bmp * bmp = lc_create_bmp(arr->w, arr->h);
+
+  if (!bmp) {
+    errno = ENOMEM;
+    return NULL;
+  }
+
+  bmp->type = LC_TYPE_BMP;
+  bmp->ch = 1;
+  bmp->w = arr->w;
+  bmp->h = arr->h;
+
+  for (int i = 0; i < arr->size; i++) {
+    item = arr->items[i];
+    lc_place_glyph(bmp, item);
+  }
+
+  return bmp;
+}
+
+__attribute__((deprecated))
+lc_bmp * lc_create_image(lc_arrGlyph *arr) {
+  return lc_arr_to_bmp(arr);
 }
 

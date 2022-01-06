@@ -25,10 +25,10 @@ int main() {
     return 1;
   }
 
-  bmp = lc_create_image(arr);
+  bmp = lc_arr_to_bmp(arr);
 
   if (!bmp) {
-    perror("lc_create_image()");
+    perror("lc_arr_to_bmp()");
     return 1;
   }
 

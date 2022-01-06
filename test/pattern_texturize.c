@@ -38,10 +38,10 @@ lc_bmp * create_glyphs(char *str, int line_height) {
     return NULL;
   }
 
-  bmp = lc_create_image(arr);
+  bmp = lc_arr_to_bmp(arr);
 
   if (!bmp) {
-    perror("lc_create_image()");
+    perror("lc_arr_to_bmp()");
     return NULL;
   }
 

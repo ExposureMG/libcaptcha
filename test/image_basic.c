@@ -40,7 +40,7 @@ static int create_bmp() {
     return 1;
   }
 
-  bmp = lc_create_image(arr);
+  bmp = lc_arr_to_bmp(arr);
 
 /*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
 
@@ -82,7 +82,7 @@ static int create_randomized_bmp() {
   lc_randomize_arr_x(narr, 10);
   lc_randomize_arr_y(narr, 20);
 
-  bmp = lc_create_image(narr);
+  bmp = lc_arr_to_bmp(narr);
 
 /*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
 
@@ -116,7 +116,7 @@ static int create_randomized_x() {
   lc_randomize_arr_x(arr, 30);
 /*  lc_randomize_arr_y(arr, 40);*/
 
-  bmp = lc_create_image(arr);
+  bmp = lc_arr_to_bmp(arr);
 /*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
 
   lc_free(bmp);

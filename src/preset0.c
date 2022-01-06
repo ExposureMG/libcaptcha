@@ -46,7 +46,7 @@ lc_bmp * lc_preset_text(const char *font_filename, const char *text,
   if (font_randrotate)
     lc_randomize_arr_rotation_180(arr);
 
-  text_bmp = lc_create_image(arr);
+  text_bmp = lc_arr_to_bmp(arr);
 
   lc_free(arr);
 

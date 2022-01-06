@@ -47,10 +47,10 @@ int main() {
     return 1;
   }
 
-  text = lc_create_image(arr);
+  text = lc_arr_to_bmp(arr);
 
   if (!text) {
-    perror("lc_create_image()");
+    perror("lc_arr_to_bmp()");
     return 1;
   }
 

@@ -24,7 +24,7 @@
 #include <stb_image.h>
 
 /*
- * Make an empty, three channel bitmap
+ * Create an empty, three channel bitmap
  */
 lc_bmp * lc_create_3ch_bmp(int w, int h) {
   lc_bmp *bmp = malloc(sizeof(*bmp));
@@ -133,46 +133,6 @@ lc_bmp * lc_create_bmp(const int width, const int height) {
   bmp->w = width;
   bmp->h = height;
   bmp->ch = 1;
-
-  return bmp;
-}
-
-static void lc_place_glyph(lc_bmp *bmp, lc_bmpGlyph *glyph) {
-  int xoff = glyph->x;
-  int yoff = glyph->y;
-
-  for (int y = 0; y < glyph->h; y++) {
-    if (y >= bmp->h)
-      break;
-    for (int x = 0; x < glyph->w; x++) {
-      if (x >= bmp->w)
-        break;
-      int c = *(glyph->buffer + (x + y * glyph->w));
-      if (c != 0) {
-        *(bmp->buffer + ((xoff + x) + (yoff + y) * bmp->w)) = c;
-      }
-    }
-  }
-}
-
-lc_bmp * lc_create_image(lc_arrGlyph *arr) {
-  lc_bmpGlyph *item;
-  lc_bmp * bmp = lc_create_bmp(arr->w, arr->h);
-
-  if (!bmp) {
-    errno = ENOMEM;
-    return NULL;
-  }
-
-  bmp->type = LC_TYPE_BMP;
-  bmp->ch = 1;
-  bmp->w = arr->w;
-  bmp->h = arr->h;
-
-  for (int i = 0; i < arr->size; i++) {
-    item = arr->items[i];
-    lc_place_glyph(bmp, item);
-  }
 
   return bmp;
 }

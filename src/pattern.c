@@ -20,6 +20,9 @@
 #include <errno.h>
 #include <stb_image.h>
 
+/*
+ * Merges two 24-bit bitmaps using x,y offset
+ */
 lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *src, int xo, int yo) {
   lc_bmp *bmp = lc_create_3ch_bmp(bg->w, bg->h);
 
@@ -52,6 +55,9 @@ lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *src, int xo, int yo) {
   return bmp;
 }
 
+/*
+ * Applies 24-bit pattern to 8-bit bitmap
+ */
 lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *src) {
   lc_bmp *bmp = lc_create_3ch_bmp(src->w, src->h);
 
@@ -65,6 +71,10 @@ lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *src) {
       if (*(src->buffer + (y * bmp->w + x)) == 0) {
         continue;
       }
+
+      /*
+       * TODO: get rid of stbi_ stuff
+       */
 
       const uint32_t it = (3 * (y * pattern->w + x));
       const stbi_uc *pixel = pattern->buffer + it;
