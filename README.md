@@ -2,7 +2,8 @@
 
 > Highly customizable `captcha` making library.
 
-![some squares](examples/screenshot-squares.png)
+![screen](examples/example7.png)
+The screenshot was made using [example7.c](examples/example7.c)
 
 ## Table of contents
 

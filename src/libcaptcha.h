@@ -135,13 +135,14 @@ void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
  */
 lc_bmp * lc_create_bmp(const int width, const int height);
 lc_bmp *lc_rotate_bmp_180(uint8_t *buffer, int width, int height);
-void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
+void lc_merge_3ch_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
 
 /*
  * 24-bit bmp functions
  */
 lc_bmp * lc_create_3ch_bmp(int w, int h);
 lc_bmp * lc_crop_bmp(lc_bmp *src, int x, int y, int w, int h);
+void lc_merge_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y);
 
 /*
  * Applies 24-bit pattern to 8-bit bitmap

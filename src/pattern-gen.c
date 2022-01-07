@@ -40,6 +40,10 @@ void lc_place_bmp_shape(lc_bmp *bmp, lc_bmp *shape, int x, int y) {
   }
 }
 
+void lc_merge_3ch_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo) {
+  lc_place_bmp_shape(dst, src, xo, yo);
+}
+
 /*
  * The universes noise we used to
  * By watching it on broken tV

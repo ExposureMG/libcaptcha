@@ -1,7 +1,7 @@
 LDFLAGS=-lcaptcha -L../src/.libs/
 CFLAGS=-g -Wall -I../src/
 
-all: example1 example2 example3 example4 example5 example6
+all: example1 example2 example3 example4 example5 example6 example7
 
 example1: example1.c
 	$(CC) $(CFLAGS) $< $(LDFLAGS) -o $@
@@ -21,6 +21,9 @@ example5: example5.c
 example6: example6.c
 	$(CC) $(CFLAGS) $< $(LDFLAGS) -o $@
 
+example7: example7.c
+	$(CC) $(CFLAGS) $< $(LDFLAGS) -o $@
+
 .PHONY: clean all
 
 clean:
@@ -30,3 +33,4 @@ clean:
 	rm -f example4
 	rm -f example5
 	rm -f example6
+	rm -f example7
