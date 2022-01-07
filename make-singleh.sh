@@ -43,16 +43,17 @@ cat src/pattern-gen.c | grep -v "#include" >> all.c
 cat src/preset0.c | grep -v "#include" >> all.c
 cat src/string.c | grep -v "#include" >> all.c
 
-cat all.h all.c > libcaptcha.h
+mkdir -p singleh
+cat all.h all.c > singleh/libcaptcha.h
 
 rm all.h
 rm all.c
 
 cd examples
-cc example1.c -I../ -lm -o shtest
+cc example1.c -I../singleh -lm -o shtest
 ./shtest
 rm shtest
 
 
-echo "libcaptcha.h is ready"
+echo "singleh/libcaptcha.h is ready"
 
