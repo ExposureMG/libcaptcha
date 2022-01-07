@@ -1,5 +1,5 @@
-LDFLAGS=-lcaptcha
-CFLAGS=-g -Wall
+LDFLAGS=-lcaptcha -L../src/.libs/
+CFLAGS=-g -Wall -I../src/
 
 all: example1 example2 example3 example4 example5 example6
 
