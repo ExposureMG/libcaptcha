@@ -54,39 +54,20 @@ lc_bmp * lc_create_3ch_bmp(int w, int h) {
  * Three channel bmp crop
  */
 lc_bmp * lc_crop_bmp(lc_bmp *src, int xo, int yo, int w, int h) {
-  lc_bmp *bmp = malloc(sizeof(*bmp));
+  lc_bmp *bmp =  lc_create_3ch_bmp(w, h);
 
   if (!bmp) {
     errno = ENOMEM;
     return NULL;
   }
 
-  /*
-   * RGB is more than enough
-   */
-  bmp->buffer = malloc(3 * (w * h));
-
-  if (!bmp->buffer) {
-    errno = ENOMEM;
-    free(bmp);
-    return NULL;
-  }
-
-  bmp->type = LC_TYPE_BMP;
-  bmp->w = w;
-  bmp->h = h;
-  bmp->ch = 3;
-
   for (int sy = 0, y = yo; y < (yo + h); y++, sy++) {
     for (int xy = 0, xs = 0, x = xo; x < (xo + w); x++, xy++) {
-      /*
-       * TODO: Get rid of stbi_ dependencies
-       */
-      const uint32_t it = (3 * (y * src->w + x));
-      const stbi_uc *pixel = src->buffer + it;
-      *(bmp->buffer + (3 * (sy * w + xy)))     = pixel[0];
-      *(bmp->buffer + (3 * (sy * w + xy)) + 1) = pixel[1];
-      *(bmp->buffer + (3 * (sy * w + xy)) + 2) = pixel[2];
+      if (sy < bmp->h && xy < bmp->w && y < src->h && x < src->w) {
+      *(bmp->buffer + (3 * (sy * w + xy)))      = *(src->buffer + (3 * (y * src->w + x)));
+      *(bmp->buffer + (3 * (sy * w + xy)) + 1 ) = *(src->buffer + (3 * (y * src->w + x)) + 1);
+      *(bmp->buffer + (3 * (sy * w + xy)) + 2 ) = *(src->buffer + (3 * (y * src->w + x)) + 2);
+      }
     }
   }
 

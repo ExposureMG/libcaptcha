@@ -33,19 +33,19 @@ lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *src, int xo, int yo) {
 
   for (int y = 0; y < bmp->h; y++) {
     for (int x = 0; x < bmp->w; x++) {
-      const uint32_t it = (3 * (y * bg->w + x));
-      const stbi_uc *pixel = bg->buffer + it;
-      *(bmp->buffer + (3 * (y * bmp->w + x)))     = pixel[0];
-      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = pixel[1];
-      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = pixel[2];
+      *(bmp->buffer + (3 * (y * bmp->w + x)))     = *(bg->buffer + (3 * (y * bg->w + x)));
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1)     = *(bg->buffer + (3 * (y * bg->w + x)) + 1);
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2)     = *(bg->buffer + (3 * (y * bg->w + x)) + 2);
     }
   }
 
   for (int y = 0; y < bmp->h; y++) {
     for (int x = 0; x < bmp->w; x++) {
-      if (x < src->w && y < src->h && *(src->buffer + (3 * (y * src->w + x))) != 0) {
-        int ym = y + yo;
-        int xm = x + xo;
+      int ym = y + yo;
+      int xm = x + xo;
+
+      if (xm < bmp->w && ym < bmp->h && x < src->w &&
+          y < src->h && *(src->buffer + (3 * (y * src->w + x))) != 0) {
         *(bmp->buffer + (3 * (ym * bmp->w + xm))) = *(src->buffer + (3 * (y * src->w + x)));
         *(bmp->buffer + (3 * (ym * bmp->w + xm)) + 1) = *(src->buffer + (3 * (y * src->w + x) + 1));
         *(bmp->buffer + (3 * (ym * bmp->w + xm)) + 2) = *(src->buffer + (3 * (y * src->w + x) + 2));
@@ -68,20 +68,13 @@ lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *src) {
 
   for (int y = 0; y < bmp->h; y++) {
     for (int x = 0; x < bmp->w; x++) {
-      if (*(src->buffer + (y * bmp->w + x)) == 0) {
+      if (y > pattern->h || x > pattern->w || *(src->buffer + (y * bmp->w + x)) == 0) {
         continue;
       }
 
-      /*
-       * TODO: get rid of stbi_ stuff
-       */
-
-      const uint32_t it = (3 * (y * pattern->w + x));
-      const stbi_uc *pixel = pattern->buffer + it;
-
-      *(bmp->buffer + (3 * (y * bmp->w + x)))     = pixel[0];
-      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = pixel[1];
-      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = pixel[2];
+      *(bmp->buffer + (3 * (y * bmp->w + x)))     = *(pattern->buffer + (3 * (y * pattern->w + x)));
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 1) = *(pattern->buffer + (3 * (y * pattern->w + x)) + 1);
+      *(bmp->buffer + (3 * (y * bmp->w + x)) + 2) = *(pattern->buffer + (3 * (y * pattern->w + x)) + 2);
     }
   }
 

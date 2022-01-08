@@ -69,7 +69,7 @@ int main() {
     return 1;
   }
 
-  bg = load_pattern("../patterns/96c.png", 300, 20, pattern->w + 20, pattern->h + 20);
+  bg = load_pattern("../patterns/96c.png", 80, 20, pattern->w + 20, pattern->h + 20);
 
   if (!bg) {
     return 1;

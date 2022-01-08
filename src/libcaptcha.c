@@ -63,26 +63,20 @@ int lc_save_png(const char *filename, lc_bmp *bmp) {
  * Loads BMP from file
  */
 lc_bmp * lc_load_png(const char *filename) {
-  lc_bmp *img = malloc(sizeof(*img));
   uint8_t *tmp;
+  lc_bmp *img = lc_create_3ch_bmp(1,1);
 
   if (!img) {
     errno = ENOMEM;
     return NULL;
   }
 
-  img->type = LC_TYPE_BMP;
-  /*
-   * TODO:
-   * An sdditional file checks to make a possible error message
-   * more accurate.
-   */
-/*  img->buffer = stbi_load(filename, &img->w, &img->h, &img->ch, 3);*/
-    tmp = stbi_load(filename, &img->w, &img->h, &img->ch, 3);
-    img->buffer = malloc(img->ch * (img->w * img->h));
-    bcopy(tmp, img->buffer, img->ch * (img->w * img->h));
+  free(img->buffer);
 
-    stbi_image_free(tmp);
+  /*
+   * TODO: a better file checks
+   */
+  img->buffer = stbi_load(filename, &img->w, &img->h, &img->ch, 3);
 
   if (!img->buffer) {
     errno = ENOENT;
