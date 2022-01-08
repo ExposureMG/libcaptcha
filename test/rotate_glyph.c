@@ -17,9 +17,6 @@
 #include <libcaptcha.h>
 #include <errno.h>
 
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "stb_image_write.h"
-
 static int create_bmp_glyph() {
   char *fontfile = "../ttf/cmunrm/cmunrm.ttf";
   lc_fontBuffer *font = lc_create_font(fontfile);
@@ -51,7 +48,6 @@ static int rotate_bmp_180() {
   char *fontfile = "../ttf/cmunrm/cmunrm.ttf";
   lc_fontBuffer *font = lc_create_font(fontfile);
   lc_bmpGlyph *glyph;
-  lc_bmp *bmp;
 
   if (!font) {
     perror("lc_create_font()");
@@ -65,18 +61,10 @@ static int rotate_bmp_180() {
       return 1;
   }
 
-  bmp = lc_rotate_bmp_180(glyph->buffer, glyph->w, glyph->h);
-
-  if (!bmp) {
-    perror("lc_rotate_bmp_180()");
-    lc_free(glyph);
-    lc_free(font);
-    return 1;
-  }
+  lc_rotate_glyph_180(glyph);
 
 /*  lc_save_png("/tmp/out.png", bmp);*/
 
-  lc_free(bmp);
   lc_free(glyph);
   lc_free(font);
   return 0;
