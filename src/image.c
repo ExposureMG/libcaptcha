@@ -21,8 +21,6 @@
 #include <global.h>
 #include <libcaptcha.h>
 
-#include <stb_image.h>
-
 /*
  * Create an empty, three channel bitmap
  */

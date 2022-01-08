@@ -18,7 +18,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <errno.h>
-#include <stb_image.h>
 
 /*
  * Merges two 24-bit bitmaps using x,y offset
