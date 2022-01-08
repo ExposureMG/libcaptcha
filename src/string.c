@@ -27,13 +27,14 @@ lc_arrGlyph * lc_str_to_arr(lc_fontBuffer * font, const char *str,
 
   lc_arrGlyph * arr;
   lc_bmpGlyph *item;
-  int i = 0, counter = 0,
+
+  int i = 0, counter = 0, lh = 0,
       xline = LC_DEFAULT_LETTER_PADDING,
       hline = LC_DEFAULT_LETTER_PADDING;
-  uint32_t c;
+
   int str_len = u8_strlen((char *)str);
-  int lh;
-  char bytes[str_len];
+  uint8_t bytes[str_len];
+  uint32_t c;
 
   if ((arr = malloc(sizeof(*arr))) == NULL) {
     errno = ENOMEM;

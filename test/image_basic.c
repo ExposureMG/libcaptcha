@@ -72,23 +72,17 @@ static int create_randomized_bmp() {
     return 1;
   }
 
-  lc_arrGlyph *narr = lc_randomize_arr_rotation(arr, 320);
-/*  lc_arrGlyph *narr = arr;*/
+  lc_randomize_arr_rotation_180(arr);
 
-  if (!narr) {
-    perror("lc_randomize_arr_rotation()");
-    return 1;
-  }
-  lc_randomize_arr_x(narr, 10);
-  lc_randomize_arr_y(narr, 20);
+  lc_randomize_arr_x(arr, 10);
+  lc_randomize_arr_y(arr, 20);
 
-  bmp = lc_arr_to_bmp(narr);
+  bmp = lc_arr_to_bmp(arr);
 
-/*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
+/*  lc_save_png("/tmp/out.png", bmp);*/
 
   lc_free(bmp);
   lc_free(arr);
-  lc_free(narr);
   lc_free(font);
 
   return 0;

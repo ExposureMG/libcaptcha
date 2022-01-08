@@ -34,49 +34,9 @@ void lc_recalculate_arr(lc_arrGlyph *arr) {
   arr->h = yline;
 }
 
-__attribute__((deprecated))
-lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta) {
-  char bytes[arr->size];
-  int angle;
-  lc_arrGlyph * narr;
-
-  if ((narr = malloc(sizeof(*narr))) == NULL) {
-    errno = ENOMEM;
-    return NULL;
-  }
-
-  narr->type = LC_TYPE_ARR;
-  narr->size = arr->size;
-  narr->w = arr->w;
-  narr->h = arr->h;
-
-  if ((narr->items = malloc(sizeof(lc_bmpGlyph) * narr->size)) == NULL) {
-    errno = ENOMEM;
-    return NULL;
-  }
-
-  lc_random_bytes(&bytes, narr->size);
-
-  for (int i = 0; i < arr->size; i++) {
-    angle = bytes[i] % delta;
-
-    narr->items[i] = lc_rotate_glyph(arr->items[i], angle);
-    narr->items[i]->x = arr->items[i]->x;
-    narr->items[i]->y = arr->items[i]->y;
-
-    if (!narr->items[i]) {
-      lc_free(narr);
-      return NULL;
-    }
-  }
-
-  lc_recalculate_arr(narr);
-  return narr;
-}
-
 void lc_randomize_arr_rotation_180(lc_arrGlyph *arr) {
   int arrsiz = arr->size;
-  char bytes[arrsiz];
+  uint8_t bytes[arrsiz];
   lc_bmp *bmp;
 
   lc_random_bytes(&bytes, arrsiz);
@@ -92,8 +52,8 @@ void lc_randomize_arr_rotation_180(lc_arrGlyph *arr) {
 
 void lc_randomize_arr_x(lc_arrGlyph *arr, int delta) {
   int arrsiz = arr->size;
-  char bytes[arrsiz];
   int xline = 0;
+  uint8_t bytes[arrsiz];
 
   lc_random_bytes(&bytes, arrsiz);
 
@@ -114,7 +74,7 @@ void lc_randomize_arr_x(lc_arrGlyph *arr, int delta) {
 void lc_randomize_arr_y(lc_arrGlyph *arr, int delta) {
   int arrsiz = arr->size;
   int dhalf = delta / 2;
-  char bytes[arrsiz];
+  uint8_t bytes[arrsiz];
 
   lc_random_bytes(&bytes, arrsiz);
 

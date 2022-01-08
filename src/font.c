@@ -136,8 +136,3 @@ lc_bmp * lc_arr_to_bmp(lc_arrGlyph *arr) {
   return bmp;
 }
 
-__attribute__((deprecated))
-lc_bmp * lc_create_image(lc_arrGlyph *arr) {
-  return lc_arr_to_bmp(arr);
-}
-

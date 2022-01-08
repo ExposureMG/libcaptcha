@@ -37,18 +37,10 @@ static int create_bmp_glyph() {
       return 1;
   }
 
-  lc_bmpGlyph *rotated = lc_rotate_glyph(glyph, 30);
-/*  stbi_write_png("/tmp/glyph.png", glyph->w, glyph->h, 1, glyph->buffer, glyph->w);*/
+  lc_rotate_glyph_180(glyph);
 
-  if (!rotated) {
-    perror("lc_rotate_glyph()");
-    lc_free(glyph);
-    lc_free(font);
-    return 1;
-  }
+/*  lc_save_png("/tmp/out.png", bmp);*/
 
-/*  stbi_write_png("/tmp/glyph.png", rotated->w, rotated->h, 1, rotated->buffer, rotated->w);*/
-  lc_free(rotated);
   lc_free(glyph);
   lc_free(font);
 
@@ -74,7 +66,6 @@ static int rotate_bmp_180() {
   }
 
   bmp = lc_rotate_bmp_180(glyph->buffer, glyph->w, glyph->h);
-/*  stbi_write_png("/tmp/glyph.png", glyph->w, glyph->h, 1, glyph->buffer, glyph->w);*/
 
   if (!bmp) {
     perror("lc_rotate_bmp_180()");
@@ -83,7 +74,7 @@ static int rotate_bmp_180() {
     return 1;
   }
 
-/*  stbi_write_png("/tmp/glyph.png", bmp->w, bmp->h, 1, bmp->buffer, bmp->w);*/
+/*  lc_save_png("/tmp/out.png", bmp);*/
 
   lc_free(bmp);
   lc_free(glyph);

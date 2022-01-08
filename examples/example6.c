@@ -27,7 +27,6 @@ int main() {
   char * fontfile = "../ttf/dejavu.ttf";
 
   lc_fontBuffer *font = lc_create_font(fontfile);
-  lc_arrGlyph *tmp;
   lc_arrGlyph *arr;
   lc_bmp * text;
   lc_bmp * pattern;
@@ -40,14 +39,14 @@ int main() {
     return 1;
   }
 
-  tmp = lc_str_to_arr(font, str, 50, 70);
+  arr = lc_str_to_arr(font, str, 50, 70);
 
-  if (!tmp) {
+  if (!arr) {
     perror("lc_str_to_arr()");
     return 1;
   }
 
-  arr = lc_randomize_arr_rotation(tmp, 180);
+  lc_randomize_arr_rotation_180(arr);
 
   if (!arr) {
     perror("lc_randomize_arr_rotation()");
@@ -92,7 +91,6 @@ int main() {
 
   lc_save_png("./example6.png", captcha);
 
-  lc_free(tmp);
   lc_free(captcha);
   lc_free(bg);
   lc_free(text);

@@ -130,6 +130,8 @@ void lc_randomize_arr_x(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_y(lc_arrGlyph *arr, int delta);
 void lc_randomize_arr_rotation_180(lc_arrGlyph *arr);
 
+void lc_rotate_glyph_180(lc_bmpGlyph *glyph);
+
 /*
  * 8-bit bmp functions
  */
@@ -153,19 +155,6 @@ lc_bmp * lc_pattern_apply(lc_bmp *pattern, lc_bmp *dst);
  * Merges two 24-bit bitmaps using x,y offset
  */
 lc_bmp * lc_pattern_merge(lc_bmp *bg, lc_bmp *bmp, int x, int y);
-
-/*
- * Deprecated stuff to remove
- */
-
-__attribute__((deprecated))
-lc_arrGlyph * lc_randomize_arr_rotation(lc_arrGlyph *arr, int delta);
-
-__attribute__((deprecated))
-lc_bmpGlyph * lc_rotate_glyph(lc_bmpGlyph *glyph, int angle);
-
-__attribute__((deprecated))
-lc_bmp * lc_create_image(lc_arrGlyph *arr);
 
 #endif
 
