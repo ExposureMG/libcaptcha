@@ -47,7 +47,7 @@ lc_bmpGlyph * lc_create_glyph(lc_fontBuffer *font, const int glyph,
 /*
  * image
  */
-
+void lc_merge_bmp(lc_bmp *dst, lc_bmp *src, int xo, int yo);
 
 /*
  * generator1
